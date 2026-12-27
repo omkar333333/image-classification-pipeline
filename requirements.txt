@@ -1,18 +1,33 @@
-﻿tensorflow
-numpy
-pandas
-matplotlib
-seaborn
-scikit-learn
-pyspark
-pillow
-opencv-python
-fastapi
-uvicorn
-pydantic
-mlflow
-boto3
-sagemaker
-python-multipart
-jupyter
-ipykernel
+﻿# Core ML / data
+tensorflow==2.16.1
+numpy==1.26.4
+pandas==2.2.2
+scikit-learn==1.4.2
+pyspark==3.5.3
+
+# Visualization
+matplotlib==3.8.4
+seaborn==0.13.2
+
+# Image processing
+Pillow==10.3.0
+opencv-python==4.10.0.84
+
+# API serving
+fastapi==0.110.1
+uvicorn==0.29.0
+pydantic==2.6.1
+python-multipart==0.0.6
+
+# Experiment tracking / cloud
+mlflow==2.11.0
+boto3==1.34.50
+sagemaker==2.228.0
+
+# Notebooks
+jupyter==1.0.0
+ipykernel==6.29.4
+
+# Testing / linting
+pytest==8.2.2
+ruff==0.4.3
