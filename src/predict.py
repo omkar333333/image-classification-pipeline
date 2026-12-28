@@ -14,7 +14,7 @@ import numpy as np
 from PIL import Image
 
 try:
-    import tensorflow as tf
+    import tensorflow as tf  # noqa: F401
 
     TF_AVAILABLE = True
 except ImportError:  # pragma: no cover

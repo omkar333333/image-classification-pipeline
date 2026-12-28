@@ -15,7 +15,7 @@ from typing import Optional
 import numpy as np
 
 try:
-    import tensorflow as tf
+    import tensorflow as tf  # noqa: F401
     from tensorflow import keras
     from tensorflow.keras import layers, models
 
@@ -105,7 +105,13 @@ def load_local_data(data_dir: Path, img_size=DEFAULT_IMG_SIZE):
     for class_name in class_names:
         class_dir = data_dir / class_name
         for img_path in sorted(class_dir.iterdir()):
-            if img_path.suffix.lower() not in {".jpg", ".jpeg", ".png", ".bmp", ".webp"}:
+            if img_path.suffix.lower() not in {
+                ".jpg",
+                ".jpeg",
+                ".png",
+                ".bmp",
+                ".webp",
+            }:
                 continue
             try:
                 with Image.open(img_path) as img:
@@ -125,6 +131,7 @@ def load_local_data(data_dir: Path, img_size=DEFAULT_IMG_SIZE):
 
 def _nullcontext() -> AbstractContextManager:
     """Fallback context manager when MLflow is unavailable."""
+
     class _Ctx:
         def __enter__(self):
             return None
@@ -199,7 +206,7 @@ def train(
             ),
         ]
 
-        history = model.fit(
+        model.fit(
             x_train,
             y_train,
             validation_data=(x_val, y_val),

@@ -15,7 +15,7 @@ import numpy as np
 from sklearn.metrics import classification_report, confusion_matrix
 
 try:
-    import tensorflow as tf
+    import tensorflow as tf  # noqa: F401
 
     TF_AVAILABLE = True
 except ImportError:  # pragma: no cover
@@ -71,9 +71,7 @@ def evaluate(
 
     class_names = load_class_names(model_name)
     n_classes = cm.shape[0]
-    target_names = (
-        class_names if class_names else [str(i) for i in range(n_classes)]
-    )
+    target_names = class_names if class_names else [str(i) for i in range(n_classes)]
 
     results: dict[str, Any] = {
         "model": str(model_path),

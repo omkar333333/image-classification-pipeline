@@ -19,7 +19,7 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 from PIL import Image
 
 try:
-    import tensorflow as tf
+    import tensorflow as tf  # noqa: F401
 
     TF_AVAILABLE = True
 except ImportError:  # pragma: no cover
@@ -72,9 +72,7 @@ def _startup() -> None:
         except Exception as exc:  # pragma: no cover - model load failure
             print(f"Failed to load model: {exc}")
     else:
-        print(
-            f"No model found at {model_path}. Train one first: python src/train.py"
-        )
+        print(f"No model found at {model_path}. Train one first: python src/train.py")
 
 
 @app.get("/health")

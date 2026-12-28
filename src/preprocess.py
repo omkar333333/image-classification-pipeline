@@ -78,9 +78,7 @@ def save_splits(splits, class_names, out_dir=PROCESSED_DIR):
     for name, (X, y) in splits.items():
         np.save(out_dir / f"X_{name}.npy", X)
         np.save(out_dir / f"y_{name}.npy", y)
-    (out_dir / "class_names.txt").write_text(
-        "\n".join(class_names), encoding="utf-8"
-    )
+    (out_dir / "class_names.txt").write_text("\n".join(class_names), encoding="utf-8")
     print(f"Saved processed splits to {out_dir}/")
     for name, (X, y) in splits.items():
         print(f"  {name}: X={X.shape} y={y.shape}")
